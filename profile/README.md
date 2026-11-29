@@ -56,7 +56,7 @@ match your operational needs.
 |---|---|
 | `trade8-etrader` | Professional trading keyboard (F-key chain), ladder/tape/charts, P&L board |
 | `trade8-desk` | Desk management console |
-| `trade8-admin` | Vertical admin console (RFW) |
+| `trade8-admin` | Vertical admin console (SDUI) |
 
 ## Platform Dependencies
 
