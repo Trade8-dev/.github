@@ -66,7 +66,7 @@ Trade8 depends on these Sentin8 platform services for cross-cutting concerns:
 |---|---|---|
 | **Sentin8:Auth** | Identity, sign-in, credentials, tokens to clients | trade8 → Auth (verification + M2M identity) |
 | **Sentin8:BFF** | Authorization decision engine (Shield RBAC/ABAC/ReBAC), proxying | trade8 ← BFF (user tokens proxied to services) |
-| **Sentin8:Bus** | Durable event transport & audit store | trade8 → Bus (produce + consume domain events) |
+| **Sentin8:Bus** | Durable event transport, outbox relay, consumer groups, DLQ | trade8 → Bus (produce + consume domain events) |
 | **Sentin8:Cron** | Scheduling (session times, purge, EOD, carry-outs) | trade8 → Cron (schedule registration) |
 | **Sentin8:Func** | User-authored strategy execution | trade8 ← Func (proxy-back handlers for hooks) |
 | **Sentin8:Sys** | Audit ingest + storage | trade8 → Sys (audit events) |
