@@ -43,20 +43,27 @@ match your operational needs.
 
 | Service | Domain | What it does |
 |---|---|---|
-| **Trade8:Desk** | Trading Desk | Order entry (limit/market/baskets/flatten), session lifecycle, instrument/routing catalogs, short-sale locate pool |
-| **Trade8:Risk** | Pre-Trade Risk | Buying power checks, limits enforcement, restrictions, trader states, loss ladder (day-loss thresholds → close-only/disable) |
-| **Trade8:Router** | Broker Connectivity | FIX 4.2/4.4 + OUCH 3.1 sessions, routing to any broker, fee calculation, fill normalization |
-| **Trade8:Feed** | Market Data | Vendor adapters, consolidated quotes/ladders/tape, SSE streaming, price alerts (declarative + tenant-authored) |
-| **Trade8:Bars** | Historical Data | OHLCV bars (1s-1D), intraday candles, history windows, EOD finalization |
-| **Trade8:Pnl** | Performance & Reconciliation | Day P&L: positions, realized/unrealized, fees, LFT, office roll-ups; overnight carry + reconciliation |
+| **[Trade8:Desk](https://github.com/Trade8-dev/trade8-desk)** | Trading Desk | Order entry (limit/market/baskets/flatten), session lifecycle, instrument/routing catalogs, short-sale locate pool |
+| **[Trade8:Risk](https://github.com/Trade8-dev/trade8-risk)** | Pre-Trade Risk | Buying power checks, limits enforcement, restrictions, trader states, loss ladder (day-loss thresholds → close-only/disable) |
+| **[Trade8:Router](https://github.com/Trade8-dev/trade8-router)** | Broker Connectivity | FIX 4.2/4.4 + OUCH 3.1 sessions, routing to any broker, fee calculation, fill normalization |
+| **[Trade8:Feed](https://github.com/Trade8-dev/trade8-feed)** | Market Data | Vendor adapters, consolidated quotes/ladders/tape, SSE streaming, price alerts (declarative + tenant-authored) |
+| **[Trade8:Bars](https://github.com/Trade8-dev/trade8-bars)** | Historical Data | OHLCV bars (1s-1D), intraday candles, history windows, EOD finalization |
+| **[Trade8:Pnl](https://github.com/Trade8-dev/trade8-pnl)** | Performance & Reconciliation | Day P&L: positions, realized/unrealized, fees, LFT, office roll-ups; overnight carry + reconciliation |
 
 ## Flutter Apps
 
 | Repository | Description |
 |---|---|
-| `trade8-etrader` | Professional trading keyboard (F-key chain), ladder/tape/charts, P&L board |
-| `trade8-desk` | Desk management console |
+| [`trade8-etrader`](https://github.com/Trade8-dev/trade8-etrader) | Professional trading keyboard (F-key chain), ladder/tape/charts, P&L board |
+| [`trade8-desk`](https://github.com/Trade8-dev/trade8-desk) | Desk management console |
 | `trade8-admin` | Vertical admin console (SDUI) |
+
+## SDK & Tooling
+
+| Repository | Contents |
+|---|---|
+| [`trade8-sdk`](https://github.com/Trade8-dev/trade8-sdk) | The `trade8` facade crate: typed clients and wire contracts for every trade8 service |
+| [`trade8-site`](https://github.com/Trade8-dev/trade8-site) | The public website at [trade8.dev](https://trade8.dev) |
 
 ## Platform Dependencies
 
@@ -64,14 +71,14 @@ Trade8 depends on these Sentin8 platform services for cross-cutting concerns:
 
 | Platform Service | What Trade8 gets from it | Dependency direction |
 |---|---|---|
-| **Sentin8:Auth** | Identity, sign-in, credentials, tokens to clients | trade8 → Auth (verification + M2M identity) |
-| **Sentin8:BFF** | Authorization decision engine (Shield RBAC/ABAC/ReBAC), proxying | trade8 ← BFF (user tokens proxied to services) |
-| **Sentin8:Bus** | Durable event transport, outbox relay, consumer groups, DLQ | trade8 → Bus (produce + consume domain events) |
-| **Sentin8:Cron** | Scheduling (session times, purge, EOD, carry-outs) | trade8 → Cron (schedule registration) |
-| **Sentin8:Func** | User-authored strategy execution | trade8 ← Func (proxy-back handlers for hooks) |
-| **Sentin8:Sys** | Audit ingest + storage | trade8 → Sys (audit events) |
-| **Sentin8:Storage** | Object storage / secret vault | trade8 → Storage (document PUT/GET) |
-| **Sentin8:Stat** | Business metrics aggregation and telemetry | trade8 → Stat (event ingestion) |
+| **[Sentin8:Auth](https://github.com/Sentin8/sentin8-auth)** | Identity, sign-in, credentials, tokens to clients | trade8 → Auth (verification + M2M identity) |
+| **[Sentin8:BFF](https://github.com/Sentin8/sentin8-bff)** | Authorization decision engine (Shield RBAC/ABAC/ReBAC), proxying | trade8 ← BFF (user tokens proxied to services) |
+| **[Sentin8:Bus](https://github.com/Sentin8/sentin8-bus)** | Durable event transport, outbox relay, consumer groups, DLQ | trade8 → Bus (produce + consume domain events) |
+| **[Sentin8:Cron](https://github.com/Sentin8/sentin8-cron)** | Scheduling (session times, purge, EOD, carry-outs) | trade8 → Cron (schedule registration) |
+| **[Sentin8:Func](https://github.com/Sentin8/sentin8-func)** | User-authored strategy execution | trade8 ← Func (proxy-back handlers for hooks) |
+| **[Sentin8:Sys](https://github.com/Sentin8/sentin8-sys)** | Audit ingest + storage | trade8 → Sys (audit events) |
+| **[Sentin8:Storage](https://github.com/Sentin8/sentin8-storage)** | Object storage / secret vault | trade8 → Storage (document PUT/GET) |
+| **[Sentin8:Stat](https://github.com/Sentin8/sentin8-stat)** | Business metrics aggregation and telemetry | trade8 → Stat (event ingestion) |
 | **Exchange8** | Venue-side matching, auctions, clearing, regulatory feeds | trade8 → Exchange8 (sibling vertical integration) |
 
 ## Key Invariants
