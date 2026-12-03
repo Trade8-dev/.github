@@ -1,6 +1,6 @@
 # Trade8 - Professional Trading Desk Platform
 
-**Secure Post-Quantum-Safe Trading Platform That Heals and Scales Itself.**
+**Autonomous, Quantum-Safe, Ultra-Low-Latency Capital Markets Trading.**
 
 **Built on [Sentin8](https://sentin8.dev), which is [OpenID Certified](https://sentin8.dev/certification)** - the platform underneath this vertical is certified by the OpenID Foundation.
 
